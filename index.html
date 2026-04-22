@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bir Sürpriz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8eef2;
+      --panel: rgba(255, 255, 255, 0.86);
+      --soft: #f7d9e2;
+      --accent: #cfa2c8;
+      --accent-strong: #9a6d9b;
+      --text: #4f3b47;
+      --shadow: 0 28px 90px rgba(92, 52, 86, 0.12);
+      --heart: #f2a7c0;
+      --border: rgba(255,255,255,0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, rgba(255, 243, 245, 0.92), transparent 35%),
+                  radial-gradient(circle at right, rgba(216, 208, 233, 0.35), transparent 22%),
+                  linear-gradient(160deg, #fff5f7 0%, #f5e8ee 48%, #f3f1f7 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.65) 0%, transparent 56%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .scene {
+      position: relative;
+      width: min(560px, 100%);
+      padding: 32px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.74), transparent 30%);
+      pointer-events: none;
+    }
+
+    .scene::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.55) 100%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 24px;
+    }
+
+    .eyelash {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 194, 216, 0.35);
+      color: #9f6a85;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      margin-top: 12px;
+      letter-spacing: 0.04em;
+      color: #60365c;
+    }
+
+    p.subtitle {
+      margin-top: 16px;
+      max-width: 84%;
+      margin-inline: auto;
+      color: #6d5364;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .envelope-area {
+      position: relative;
+      margin-top: 32px;
+      display: grid;
+      place-items: center;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255,255,255,0.65);
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .sparkles span:nth-child(2) { left: 8%; top: 26%; animation-delay: 0.6s; }
+    .sparkles span:nth-child(3) { left: 45%; top: 12%; animation-delay: 1.6s; }
+    .sparkles span:nth-child(4) { left: 78%; top: 28%; animation-delay: 2.2s; }
+    .sparkles span:nth-child(5) { left: 18%; top: 62%; animation-delay: 0.8s; }
+    .sparkles span:nth-child(6) { left: 64%; top: 60%; animation-delay: 1.4s; }
+    .sparkles span:nth-child(7) { left: 35%; top: 76%; animation-delay: 2.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .envelope {
+      position: relative;
+      width: min(320px, 90vw);
+      min-height: 220px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #fcf3f6 0%, #ffedf2 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8), var(--shadow);
+      cursor: pointer;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 240ms ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px) rotateX(1deg);
+    }
+
+    .envelope.animated {
+      animation: clickPulse 0.35s ease forwards;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.78), transparent 32%);
+      pointer-events: none;
+    }
+
+    .envelope-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64%;
+      background: linear-gradient(180deg, #f8d5e0 0%, #f7dde5 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+      transform-origin: top center;
+      transform: translateZ(12px);
+      transition: transform 700ms ease;
+      z-index: 2;
+    }
+
+    .envelope.open .envelope-top {
+      transform: rotateX(-120deg) translateY(-12px);
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      padding-top: 22%;
+      z-index: 1;
+    }
+
+    .envelope-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .letter {
+      position: absolute;
+      width: 82%;
+      max-width: 270px;
+      min-height: 170px;
+      background: #fff;
+      border-radius: 26px;
+      box-shadow: 0 38px 70px rgba(91, 44, 81, 0.14);
+      transform: translateY(24px) scale(0.98);
+      opacity: 0;
+      transition: transform 700ms ease, opacity 700ms ease;
+      z-index: 3;
+      border: 1px solid rgba(238, 215, 225, 0.88);
+      overflow: hidden;
+    }
+
+    .envelope.open .letter {
+      opacity: 1;
+      transform: translateY(-12px) scale(1);
+    }
+
+    .letter .note {
+      display: grid;
+      gap: 18px;
+      padding: 28px 26px;
+      color: #5f3f55;
+      font-size: 1rem;
+      line-height: 1.75;
+      text-align: left;
+      user-select: none;
+    }
+
+    .letter .note p {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 800ms ease, transform 800ms ease;
+    }
+
+    .letter.show .note p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter .note .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      margin-top: 8px;
+      color: #8a5774;
+      letter-spacing: 0.01em;
+    }
+
+    .typewriter {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.04rem;
+      color: #55384a;
+      min-height: 5.4rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .controls {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .music-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(160, 114, 148, 0.16);
+      background: rgba(255, 255, 255, 0.86);
+      color: #7d5b74;
+      font-size: 0.95rem;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(146, 94, 138, 0.08);
+    }
+
+    .music-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 240, 246, 0.98);
+    }
+
+    .music-button.playing {
+      background: #f5d9e5;
+      color: #6f3d63;
+    }
+
+    .subtitle-small {
+      margin-top: 18px;
+      text-align: center;
+      color: #8a6b7f;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 94%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .particle-wall {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 100%;
+      height: 260px;
+      pointer-events: none;
+      overflow: visible;
+      transform: translateX(-50%);
+    }
+
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--heart);
+      opacity: 0.75;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 10px rgba(242,167,192,0.55));
+      animation: floatUp linear infinite;
+    }
+
+    .particle::after {
+      content: '♥';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.95);
+      line-height: 1;
+      transform: translateY(-1px);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translate3d(0, -220px, 0) scale(1.05); opacity: 0; }
+    }
+
+    @keyframes clickPulse {
+      0% { transform: scale(1); }
+      20% { transform: scale(1.04); }
+      60% { transform: scale(0.99); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 420px) {
+      .scene {
+        padding: 24px 18px;
+      }
+
+      .letter {
+        width: 90%;
+      }
+
+      .controls {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="scene">
+    <div class="header">
+      <div class="eyelash">Sana özel küçük bir an</div>
+      <h1>Bir Sürpriz Mektup</h1>
+      <p class="subtitle">Bu zarfa dokun, küçük bir hikâye ve sıcak bir davet ortaya çıksın. Her dokunuş, sabırsızca beklenen üçüncü ana kadar bir adım daha yaklaşır.</p>
+    </div>
+
+    <div class="envelope-area">
+      <div class="sparkles">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="envelope" aria-label="Zarfa dokun" type="button">
+        <div class="envelope-top"></div>
+        <div class="envelope-body">
+          <div class="envelope-inner">
+            <div class="letter" id="letter">
+              <div class="note">
+                <div class="typewriter" id="typewriter"></div>
+                <p class="signature">❤️</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>
+      <div class="particle-wall" id="particle-wall"></div>
+    </div>
+
+    <div class="controls">
+      <button class="music-button" id="musicButton" type="button">Müziği çal</button>
+    </div>
+
+    <p class="subtitle-small">Müzik otomatik başlamaz. Zarfı üç kere tıklayarak açmayı hatırla. Her dokunuşta küçük bir parıltı ve hareket seni bekliyor.</p>
+  </section>
+
+  <audio id="romanticAudio" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2021/10/07/audio_7e073e8d25.mp3?filename=romantic-piano-11820.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const envelope = document.querySelector('.envelope');
+    const letter = document.getElementById('letter');
+    const typewriter = document.getElementById('typewriter');
+    const musicButton = document.getElementById('musicButton');
+    const audio = document.getElementById('romanticAudio');
+    const particleWall = document.getElementById('particle-wall');
+
+    let clickCount = 0;
+    let typed = false;
+    const letterText = `Öykü,\nBelki daha çok yeni tanıştık ama seninle geçirdiğim her an şimdiden çok değerli hissettiriyor.\nBu cuma seni görmek için sabırsızlanıyorum.\nUmarım bu küçük sürpriz yüzünde bir gülümseme oluşturur :)`;
+
+    function animateEnvelope() {
+      envelope.classList.add('animated');
+      setTimeout(() => envelope.classList.remove('animated'), 450);
+    }
+
+    function showLetter() {
+      envelope.classList.add('open');
+      letter.classList.add('show');
+      if (!typed) {
+        typeText(letterText);
+      }
+    }
+
+    function typeText(text) {
+      typed = true;
+      typewriter.textContent = '';
+      let index = 0;
+      const interval = 45;
+      const reveal = () => {
+        if (index >= text.length) return;
+        typewriter.textContent += text[index] === '\n' ? '\n' : text[index];
+        index += 1;
+        setTimeout(reveal, interval);
+      };
+      reveal();
+    }
+
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      const size = 8 + Math.random() * 8;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 92 + 4}%`;
+      particle.style.bottom = '8px';
+      particle.style.opacity = Math.random() * 0.55 + 0.35;
+      particle.style.animationDuration = `${3.2 + Math.random() * 1.6}s`;
+      particle.style.animationDelay = '0s';
+      particleWall.appendChild(particle);
+      setTimeout(() => particle.remove(), 4200);
+    }
+
+    function startParticles() {
+      const count = 11;
+      for (let i = 0; i < count; i += 1) {
+        setTimeout(createParticle, i * 260);
+      }
+    }
+
+    envelope.addEventListener('click', () => {
+      clickCount += 1;
+      animateEnvelope();
+      if (clickCount === 3) {
+        showLetter();
+      }
+      startParticles();
+    });
+
+    musicButton.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => null);
+        musicButton.classList.add('playing');
+        musicButton.textContent = 'Müzik çalıyor';
+      } else {
+        audio.pause();
+        musicButton.classList.remove('playing');
+        musicButton.textContent = 'Müziği çal';
+      }
+    });
+
+    audio.addEventListener('pause', () => {
+      musicButton.classList.remove('playing');
+      musicButton.textContent = 'Müziği çal';
+    });
+
+    audio.addEventListener('play', () => {
+      musicButton.classList.add('playing');
+      musicButton.textContent = 'Müzik çalıyor';
+    });
+
+    window.addEventListener('load', () => {
+      for (let i = 0; i < 6; i += 1) {
+        setTimeout(createParticle, i * 420);
+      }
+    });
+  </script>
+</body>
+</html>
